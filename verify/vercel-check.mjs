@@ -10,7 +10,7 @@ const mongo = await MongoMemoryServer.create()
 process.env.VERCEL = '1'
 process.env.MONGODB_URI = mongo.getUri('ajeer')
 process.env.PUBLIC_BASE_URL = 'https://ajeer-api.vercel.app'
-process.env.FRONTEND_URL = 'https://ajeer-qiwa-sa-five.vercel.app'
+process.env.FRONTEND_URL = 'https://ajeer-qiwa-se-ten.vercel.app/'
 process.env.REDIRECT_MODE = 'redirect'
 process.env.ADMIN_TOKEN = 'tok'
 
@@ -45,7 +45,7 @@ ok('QR decodes', dec === `https://ajeer-api.vercel.app/v/${LONG}`, dec)
 
 const v = await fetch(`${API}/v/${LONG}`, { redirect: 'manual' })
 ok('GET /v/:id 302', v.status === 302, v.headers.get('location'))
-ok('Location = frontend + same id', v.headers.get('location') === `https://ajeer-qiwa-sa-five.vercel.app/v/${LONG}`)
+ok('Location = frontend + same id', v.headers.get('location') === `https://ajeer-qiwa-se-ten.vercel.app//v/${LONG}`)
 
 const rec = await fetch(`${API}/api/records/${LONG}`)
 const rj = await rec.json()
